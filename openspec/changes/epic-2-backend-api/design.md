@@ -9,6 +9,7 @@ The backend will reside in a top-level directory `/backend` using Azure Function
 ├── src/
 │   ├── functions/        # Azure Function HTTP triggers
 │   │   ├── users.ts
+│   │   ├── members.ts
 │   │   ├── families.ts
 │   │   ├── partnerships.ts
 │   │   ├── visits.ts
@@ -23,15 +24,24 @@ The backend will reside in a top-level directory `/backend` using Azure Function
 
 ## 2. Data Models (Cosmos DB MongoDB API)
 
-- **User**: `_id`, `name`, `email`, `role` (`admin` | `manager`), `phone`, `avatarUrl`, `createdAt`
-- **Family**: `_id`, `familyName`, `headOfHousehold`, `membersCount`, `address`, `zoneId`, `latitude`, `longitude`, `photoUrl`, `notes`, `status` (`assigned` | `unassigned`), `urgentReason`
-- **Partnership**: `_id`, `companions`: `[userId]`, `families`: `[familyId]`, `zoneId`, `active`: `boolean`
-- **VisitRecord**: `_id`, `partnershipId`, `familyId`, `month`: `string`, `year`: `number`, `checklist`: `{ scriptureReading: boolean, prayer: boolean, homeEvening: boolean, templeAttendance: boolean }`, `notes`: `string`, `visitedAt`: `Date`
+- **User**: `_id`, `name`, `email`, `role` (`admin` | `manager`), `phone`, `photoName`
+- **Member**: `_id`, `name`, `phone`, `zoneId`, `photoName`
+- **Family**: `_id`, `familyName`, `headOfHousehold`, `membersCount`, `phone`, `address`, `zoneId`, `latitude`, `longitude`, `photoName`, `notes`, `urgentReason`
+- **Partnership**: `_id`, `companions`: `[memberId]`, `families`: `[familyId]`, `zoneId`, `active`: `boolean`
+- **VisitRecord**: `_id`, `partnershipId`, `familyId`, `month` (1-12), `year`, `checklist`: `{ scriptureReading: boolean, prayer: boolean, homeEvening: boolean, templeAttendance: boolean }`, `notes`: `string`, `visitedAt`: `Date` or `null` when not visited yet
+
+All records also have `createdAt` and `updatedAt`.
+
+### Decisions
+- **Members are not users.** Users are the 3 managers who log in. Members are the ministrants paired into partnerships, and have no account, so Epic 3 cannot give them access by mistake. A manager who also ministers has two records.
+- **Family assignment status is not stored.** The API derives `assigned` / `unassigned` from active partnerships, so the two can never disagree.
+- **Zod defines each model once.** The same schema validates requests and produces the TypeScript type.
 
 ## 3. Storage Design
 
 - Azure Blob Storage container: `family-photos`.
-- Public read access for images or short-lived SAS tokens.
+- The container is private. The API returns SAS links that expire after 1 hour, because these are photos of real families. The cost is that a screen left open longer must reload its photos.
+- Records store the file name (`photoName`), never a link.
 - Max file size: 5MB, accepted formats: JPEG, PNG, WebP.
 
 ## 4. Frontend Integration

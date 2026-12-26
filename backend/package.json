@@ -17,7 +17,8 @@
   },
   "dependencies": {
     "@azure/functions": "^4.17.1",
-    "mongodb": "^7.10.1"
+    "mongodb": "^7.10.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
