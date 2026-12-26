@@ -3,8 +3,8 @@
 - [x] 1.2 Create `frontend/vitest.config.ts`, `frontend/src/test/setup.ts`, and one baseline component test (e.g., `MetricCard.test.tsx`).
 - [x] 1.3 Create `.github/workflows/ci.yml` targeting `pull_request` and `push` to `main` with least-privilege permissions and concurrency cancellation.
 - [x] 1.4 Configure Node.js LTS with npm cache and run `npm ci`, `npm run lint`, `npm test` (no `--passWithNoTests`), and `npm run build` in `frontend/`.
-- [ ] 1.5 Open a PR and verify the `frontend-ci` workflow executes and passes on GitHub (and fails if a test fails).
-- [ ] 1.6 Enable GitHub branch protection on `main` requiring PRs and passing `frontend-ci` check.
+- [x] 1.5 Open a PR and verify the `frontend-ci` workflow executes and passes on GitHub (and fails if a test fails).
+- [x] 1.6 Enable GitHub branch protection on `main` requiring PRs and passing `frontend-ci` check.
 
 ## 2. Phase 2: Frontend Deployment (After Azure Setup)
 - [ ] 2.1 Create `frontend/staticwebapp.config.json` with SPA fallback to `/index.html` and security headers.
