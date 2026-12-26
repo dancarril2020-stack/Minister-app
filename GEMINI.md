@@ -26,22 +26,61 @@ All files should start with comments explaining the purpose of the file.
 
 All new blocks of code(those that have not been documented yet) should have comments explaining the purpose of the code.
 
-**Commits**
-Always use concise, clear, and descriptive commit messages in English.
+**Commits (DHH / 37signals Standard)**
+- Group changes into small, atomic, logical commits that leave the repository in a working state. Do not split a single logical change per file and do not mix unrelated changes in one commit.
+- Write a capitalized imperative subject line (aim for ~50 characters, max 72), no trailing period, and no ceremonial prefixes (`feat:`, `chore:`, `file:`).
+- Separate the subject from the body with a blank line. Wrap the body at ~72 characters.
+- Explain **why** the change is needed, its context, and trade-offs. Do not restate *what* the diff already shows.
 
-Commits should be separated by files with new lines and each commit should have a brief description of the changes made in that file. If multiple files share the same type of changes, they should be grouped together.
+**Commit Example (Good):**
 
-**Example:**
+```text
+Guard private routes with JWT auth middleware
 
-file1: description of changes
-file2: description of changes
-file3: description of changes
+The app is restricted to 3 administrator managers, so entity endpoints
+cannot remain public. Reject missing or expired bearer tokens with 401
+before hitting Cosmos DB handlers.
+```
+
+**Avoid:**
+- `feat: add auth` (vague, ceremonial prefix)
+- `auth.ts: updated file` (describes *what* instead of *why*)
+- Giant mixed commits or forced per-file splits of one logical change.
+
+**Pull Requests (DHH / 37signals Standard)**
+- Keep PRs small and focused on one goal.
+- Use a plain, imperative title summarizing the change.
+- Keep the body concise with: **Why**, **What changed**, **Trade-offs / Decisions**, and **How to verify** (include screenshots for UI changes).
+- Avoid boilerplate walls of text and unnecessary checklists.
+
+**PR Example (Good):**
+
+```markdown
+## Title
+Guard private API routes with JWT auth middleware
+
+## Why
+Restrict access to the 3 authorized administrator managers before
+connecting the frontend CRUD views to live data.
+
+## What changed
+- Added `withAuth` middleware verifying HS256 JWT bearer tokens.
+- Wrapped Users, Families, Partnerships, and Visits endpoints.
+
+## Trade-offs / Decisions
+- Used 24h access tokens without refresh tokens for MVP simplicity.
+- Revisit with refresh token rotation if managers report frequent logouts.
+
+## How to verify
+1. Call `GET /api/families` without `Authorization` header -> expect `401`.
+2. Sign in via `POST /api/auth/login` and retry with bearer token -> expect `200`.
+```
 
 **Branches**
-for all new features or changes in the project, create a new branch from `main` branch with the following format: `epicX/feature-name`. 
+For each new feature, update, documentation, or fix, create a new branch from `main` using the following format: `<type>/<NameInCamelCase>`:
+- `feature/<FeatureName>` (e.g. `feature/FamilyProgressCheckList`)
+- `update/<UpdateName>` (e.g. `update/MetricCardsLayout`)
+- `doc/<DocName>` (e.g. `doc/ApiDocumentation`)
+- `fix/<FixName>` (e.g. `fix/NavbarZIndex`)
 
-for all updates or changes in the same feature, update the same branch.
-
-for all fixes related to a feature, create a new branch from `epicX/feature-name` branch with the following format: `epicX/feature-name-fix`. 
-
-
+After the feature/update/doc/fix is completed and merged, the agent must ask for permission to delete the branch, and delete it only if approved. After deleting the branch and after any merge, the agent must run `git pull` from `main`.
