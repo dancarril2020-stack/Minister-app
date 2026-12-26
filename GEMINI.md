@@ -84,6 +84,14 @@ connecting the frontend CRUD views to live data.
 - Prefer concrete examples and direct headings over long templates.
 - Delete or update stale documentation instead of leaving it to rot.
 
+**Trello Board Sync**
+Trello and OpenSpec have no automatic link, so the board goes stale unless agents update it. Whenever a task or epic is added, completed, edited, or deleted in `openspec/changes/*/tasks.md` or the `PROJECT.md` backlog, sync the [minister App board](https://trello.com/b/7FqYBOmW/minister-app) as part of the same work. This is pre-approved; do not ask first.
+- Compare the repo with the board before writing, since either may have changed elsewhere.
+- Lists: `backlog`, `En proceso`, `Hecho`. Move finished cards to `Hecho` and mark them complete.
+- Write cards in Spanish (exception to the English rule), titled `[Epic N] ...`, `[Infra] ...`, or `[UI] ...`. Put the OpenSpec path in the description and the tasks in a `Tareas` checklist, keeping the `tasks.md` numbers.
+- Archive cards for removed work; never delete them.
+- Report what was synced. If you have no Trello access, list the board changes the user needs to make.
+
 **Branches**
 For each new feature, update, documentation, or fix, create a new branch from `main` using the following format: `<type>/<NameInCamelCase>`:
 - `feature/<FeatureName>` (e.g. `feature/FamilyProgressCheckList`)
