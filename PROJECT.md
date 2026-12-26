@@ -47,26 +47,39 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 ### Hecho (Done)
 - **[Epic 0]** Diseño de las pantallas
 - **[Epic 0]** Diseño del diagrama
+- **[Epic 1]** Pantalla "Resumen General" (NUEVO HOME) - dashboard
+- **[Epic 1]** Tablero de Compañerismos (Lista)
+- **[Epic 1]** Vista de Detalle del Compañerismo
+- **[Epic 1]** Vista de Formación
+- **[Epic 1]** UI fixes archived (`openspec/changes/archive/2026-10-25-epic-1-ui-fixes/`)
 
 ### En proceso (In Progress)
 - Configurar cuentas y stack
 
 ### Backlog
-- **[Epic 1]** Pantalla "Resumen General" (NUEVO HOME) - dashboard
-- **[Epic 1]** Tablero de Compañerismos (Lista)
-- **[Epic 1]** Vista de Detalle del Compañerismo
-- **[Epic 1]** Vista de Formación
-- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage)
+- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
 - **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
-- **[Epic 3]** Sistema Login (JWT y Bcrypt)
+- **[Epic 3]** Sistema Login (JWT y Bcrypt) — OpenSpec: `openspec/changes/epic-3-auth-system/`
 - **[Epic 3]** [NUEVO] Flujo de Recuperación de Contraseña
-- **[Epic 4]** Mapa interactivo con División de Zonas *(Nota: Ya existe un prototipo funcional en `C:/Users/dan-b/Documents/igreja/quoum/cuadro_ministracion/index.html` que incluye Leaflet, Geoman y drag-and-drop. Se integrará y refactorizará a React/Tailwind en esta fase).*
+- **[Epic 4]** Mapa interactivo con División de Zonas — OpenSpec: `openspec/changes/epic-4-maps-analytics/` *(Nota: Ya existe un prototipo funcional en `C:/Users/dan-b/Documents/igreja/quoum/cuadro_ministracion/index.html` que incluye Leaflet, Geoman y drag-and-drop. Se integrará y refactorizará a React/Tailwind en esta fase).*
 - **[Epic 4]** Asignación de Coordenadas (Manual y Mapa)
 - **[Epic 4]** Panel de Analítica Global
-- **[Epic 5]** Configurar Vitest y pruebas unitarias
-- **[Epic 6]** Sugerencias de Asignación con IA (Gemini)
+- **[Epic 5]** Configurar Vitest y pruebas unitarias — OpenSpec: `openspec/changes/epic-5-testing-suite/`
+- **[Epic 6]** Sugerencias de Asignación con IA (Gemini) — OpenSpec: `openspec/changes/epic-6-ai-assistant/`
 - **PRUEBAS FINALES**
 - **PRODUCCION**
+
+---
+
+## 5.1 Technical Decisions Log
+
+- **OpenSpec structure:** Keep separate OpenSpec changes per epic (Epics 2–6) so each epic can be planned, reviewed, implemented, and archived independently.
+- **Branching, commits, and PRs:** Use `<type>/<NameInCamelCase>` branches from `main`, ask approval before deleting merged branches, and run `git pull` from `main` after merges and branch deletions. Follow DHH / 37signals standards for atomic imperative commits and concise PRs (see `GEMINI.md`).
+- **Backend & Storage (Epic 2):** Azure Functions v4 TypeScript project under `/backend`, Cosmos DB (MongoDB API), and Azure Blob Storage container `family-photos` (JPEG/PNG/WebP, max 5 MB).
+- **Authentication (Epic 3):** Bcrypt password hashing (12+ salt rounds), HS256 JWT tokens with 24-hour expiration (no refresh tokens in MVP), 1-hour password reset tokens, and `withAuth` middleware for private endpoints.
+- **Maps & Analytics (Epic 4):** Leaflet + OpenStreetMap with `@geoman-io/leaflet-geoman-free`, GeoJSON polygons/points (`2dsphere`-compatible) in Cosmos DB, and responsive `recharts` or SVG charts.
+- **Testing (Epic 5):** Vitest with React Testing Library, `@testing-library/jest-dom`, and `jsdom` environment in `frontend/`.
+- **AI Assistant (Epic 6):** Server-side `@google/genai` integration with `GEMINI_API_KEY` stored only in backend settings and anonymized context (no phone numbers or sensitive notes sent to the model).
 
 
 ---
