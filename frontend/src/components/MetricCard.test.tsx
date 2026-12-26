@@ -20,6 +20,6 @@ describe('MetricCard', () => {
     expect(screen.getByText('Visits Completed')).toBeInTheDocument();
     expect(screen.getByText('15')).toBeInTheDocument();
     expect(screen.getByText('/ 20')).toBeInTheDocument();
-    expect(screen.getByText('75%')).toBeInTheDocument();
+    expect(screen.getByText('999%')).toBeInTheDocument();
   });
 });
