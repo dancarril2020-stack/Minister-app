@@ -1,10 +1,10 @@
 ## ADDED Requirements
 
-### Requirement: User and Family Endpoints
-The backend API SHALL expose RESTful HTTP endpoints for managing Users and Families.
+### Requirement: User, Member and Family Endpoints
+The backend API SHALL expose RESTful HTTP endpoints for managing Users, Members and Families. Members SHALL NOT have login credentials.
 
 #### Scenario: Creating a family with photo
-- **WHEN** an administrator posts a valid family payload including name, zone, members, and uploaded photo URL
+- **WHEN** an administrator posts a valid family payload including name, zone, members, phone, and uploaded photo name
 - **THEN** the API persists the family in Cosmos DB and returns HTTP 201 with the created family object.
 
 #### Scenario: Fetching all families
@@ -19,8 +19,12 @@ The backend API SHALL expose RESTful HTTP endpoints for managing Partnerships an
 - **THEN** the API updates the visit history and returns HTTP 200 with the updated partnership state.
 
 ### Requirement: Blob Storage Upload
-The backend API SHALL generate secure upload URLs or handle multipart photo uploads to Azure Blob Storage.
+The backend API SHALL store uploaded photos in a private Azure Blob Storage container and expose them only through links that expire after 1 hour.
 
 #### Scenario: Uploading a member or family image
 - **WHEN** an administrator uploads an image file (PNG/JPEG)
-- **THEN** the service saves the file to the blob container and returns the accessible image URL.
+- **THEN** the service saves the file to the blob container and returns its photo name and a temporary link.
+
+#### Scenario: Opening an expired photo link
+- **WHEN** a photo link is opened more than 1 hour after it was created
+- **THEN** the storage service denies access.

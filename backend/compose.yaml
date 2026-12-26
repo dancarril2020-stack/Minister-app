@@ -1,0 +1,20 @@
+# Local stand-ins for Azure: MongoDB for Cosmos DB, and Azurite for Blob Storage.
+# Ports are bound to this machine only, because neither service has a real password.
+name: ministracion
+
+services:
+  mongo:
+    image: mongo:7.0
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    # The Azure SDK can be newer than the emulator, so accept unknown API versions.
+    command: azurite-blob --blobHost 0.0.0.0 --skipApiVersionCheck
+    ports: ["127.0.0.1:10000:10000"]
+    volumes: ["azurite-data:/data"]
+
+volumes:
+  mongo-data:
+  azurite-data:

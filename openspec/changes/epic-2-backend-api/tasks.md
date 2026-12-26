@@ -1,11 +1,11 @@
 ## 1. Backend Project Initialization
-- [ ] 1.1 Scaffold Azure Functions TypeScript project in `/backend` with `host.json`, `package.json`, and `tsconfig.json`.
-- [ ] 1.2 Configure environment variables (`local.settings.json`) for Cosmos DB connection string and Azure Storage credentials.
-- [ ] 1.3 Setup database connection module with error handling and pooling.
+- [x] 1.1 Scaffold Azure Functions TypeScript project in `/backend` with `host.json`, `package.json`, and `tsconfig.json`.
+- [x] 1.2 Configure environment variables (`local.settings.json`) for Cosmos DB connection string and Azure Storage credentials.
+- [x] 1.3 Setup database connection module with error handling and pooling.
 
 ## 2. Data Models and Storage
-- [ ] 2.1 Implement schemas and TypeScript interfaces for User, Family, Partnership, and VisitRecord.
-- [ ] 2.2 Implement Azure Blob Storage service for handling file uploads and URL generation.
+- [x] 2.1 Implement schemas and TypeScript interfaces for User, Member, Family, Partnership, and VisitRecord.
+- [ ] 2.2 Implement Azure Blob Storage service for handling private file uploads and 1-hour photo links.
 - [ ] 2.3 Implement HTTP trigger function `POST /api/upload` for multipart or base64 image uploads.
 
 ## 3. CRUD HTTP Triggers
@@ -13,6 +13,7 @@
 - [ ] 3.2 Implement Families HTTP trigger (`GET /api/families`, `POST /api/families`, `PUT /api/families/{id}`, `DELETE /api/families/{id}`).
 - [ ] 3.3 Implement Partnerships HTTP trigger (`GET /api/partnerships`, `POST /api/partnerships`, `PUT /api/partnerships/{id}`).
 - [ ] 3.4 Implement Visits HTTP trigger (`GET /api/visits`, `POST /api/visits`).
+- [ ] 3.5 Implement Members HTTP trigger (`GET /api/members`, `POST /api/members`, `PUT /api/members/{id}`, `DELETE /api/members/{id}`).
 
 ## 4. Frontend Management Views & API Client
 - [ ] 4.1 Create `frontend/src/services/apiClient.ts` with typed fetchers for all endpoints.

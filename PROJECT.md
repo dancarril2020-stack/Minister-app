@@ -56,9 +56,9 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 ### En proceso (In Progress)
 - Configurar cuentas y stack
 - **[Infra]** CI/CD pipeline (GitHub Actions + Azure) — OpenSpec: `openspec/changes/ci-cd-pipeline/`
+- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
 
 ### Backlog
-- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
 - **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
 - **[Epic 3]** Sistema Login (JWT y Bcrypt) — OpenSpec: `openspec/changes/epic-3-auth-system/`
 - **[Epic 3]** [NUEVO] Flujo de Recuperación de Contraseña
@@ -77,7 +77,7 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 
 - **OpenSpec structure:** Keep separate OpenSpec changes per epic (Epics 2–6) so each epic can be planned, reviewed, implemented, and archived independently.
 - **Branching, commits, and PRs:** Use `<type>/<NameInCamelCase>` branches from `main`, never let the agent merge PRs or branches (only the user merges), ask approval before deleting merged branches, and run `git pull` from `main` after merges and branch deletions. Follow DHH / 37signals standards for atomic imperative commits and concise PRs (see `GEMINI.md`).
-- **Backend & Storage (Epic 2):** Azure Functions v4 TypeScript project under `/backend`, Cosmos DB (MongoDB API), and Azure Blob Storage container `family-photos` (JPEG/PNG/WebP, max 5 MB).
+- **Backend & Storage (Epic 2):** Azure Functions v4 TypeScript project under `/backend`, Cosmos DB (MongoDB API), and Azure Blob Storage container `family-photos` (JPEG/PNG/WebP, max 5 MB). Uses the native `mongodb` driver instead of Mongoose: fewer dependencies and faster cold starts, with Zod validating requests. Ministrants are `Member` records without login, separate from the 3 manager `User` accounts. Photos are private and served through 1-hour links. Stays on driver 7.x because 8.x requires Node 22.24+.
 - **Authentication (Epic 3):** Bcrypt password hashing (12+ salt rounds), HS256 JWT tokens with 24-hour expiration (no refresh tokens in MVP), 1-hour password reset tokens, and `withAuth` middleware for private endpoints.
 - **Maps & Analytics (Epic 4):** Leaflet + OpenStreetMap with `@geoman-io/leaflet-geoman-free`, GeoJSON polygons/points (`2dsphere`-compatible) in Cosmos DB, and responsive `recharts` or SVG charts.
 - **Testing (Epic 5):** Vitest with React Testing Library, `@testing-library/jest-dom`, and `jsdom` environment in `frontend/`.

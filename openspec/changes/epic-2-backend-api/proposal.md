@@ -6,10 +6,11 @@ The application currently relies entirely on static mock data in the frontend. T
 
 - Scaffold and configure the Azure Functions backend project with TypeScript and Node.js.
 - Connect to Azure Cosmos DB using the MongoDB Node.js driver or Mongoose.
-- Establish database models and validation for Users, Families, Partnerships, and Visit Records.
+- Establish database models and validation for Users, Members, Families, Partnerships, and Visit Records.
 - Configure Azure Blob Storage integration for uploading and serving family/member photos.
 - Implement REST API endpoints for:
   - Users: list, create, update, delete.
+  - Members (ministrants, no login): list, create, update, delete.
   - Families: list, create, update, delete with photo upload.
   - Partnerships: list, assign companions and families, update status.
   - Visits: fetch and record visit checklists and observations.
