@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutGrid, Users, Map as MapIcon, PieChart, Sparkles, Network } from 'lucide-react';
+import { LayoutGrid, Users, Map as MapIcon, PieChart, Sparkles } from 'lucide-react';
 
 export function BottomNavigationBar() {
   const navItems = [

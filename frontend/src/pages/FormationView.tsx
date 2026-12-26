@@ -2,7 +2,7 @@
 // This view visually maps companions to families using a tree diagram layout.
 
 import { useState } from 'react';
-import { mockPartnerships, type Partnership, type Companion, type Family } from '../data/mockPartnerships';
+import { mockPartnerships, type Partnership } from '../data/mockPartnerships';
 
 export function FormationView() {
   const [activeZone, setActiveZone] = useState<string>('Zona Norte');
