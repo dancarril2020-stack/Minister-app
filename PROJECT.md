@@ -67,6 +67,7 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 - **[Epic 4]** Panel de Analítica Global
 - **[Epic 5]** Configurar Vitest y pruebas unitarias — OpenSpec: `openspec/changes/epic-5-testing-suite/`
 - **[Epic 6]** Sugerencias de Asignación con IA (Gemini) — OpenSpec: `openspec/changes/epic-6-ai-assistant/`
+- **[UI]** Modo oscuro
 - **PRUEBAS FINALES**
 - **PRODUCCION**
 
