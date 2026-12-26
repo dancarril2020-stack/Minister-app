@@ -23,6 +23,7 @@ For the complete development backlog, architecture diagrams, and design mockups,
 
 ```text
 ├── .agent/            # Agent configurations and workflows
+├── backend/           # Azure Functions API
 ├── frontend/          # React (Vite) Frontend Web App
 ├── diseños/           # Screen mockups (HTML and PNG)
 ├── openspec/          # System specifications (OpenSpec)
@@ -36,8 +37,9 @@ For the complete development backlog, architecture diagrams, and design mockups,
 ## 🚀 Prerequisites
 
 Make sure you have the following installed:
-*   [Node.js](https://nodejs.org/) (v18 or higher)
+*   [Node.js](https://nodejs.org/) 22.x (the version CI uses)
 *   [Azure Functions Core Tools](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local) (for local backend development)
+*   [Docker](https://www.docker.com/) (for the local database and storage)
 *   A code editor like [VS Code](https://code.visualstudio.com/)
 
 ---
@@ -58,7 +60,17 @@ npm run dev
 ```
 
 ### 3. Backend Configuration (Azure Functions)
-*(Steps to be detailed once the Azure Functions structure is initialized)*
+No Azure account is needed for local development. Docker runs MongoDB in place of Cosmos DB, and Azurite in place of Blob Storage.
+```bash
+cd backend
+npm install
+cp local.settings.example.json local.settings.json
+docker compose up -d
+npm start
+```
+Stop the services with `docker compose down`; add `-v` to also erase their data.
+
+Put real connection strings only in `local.settings.json`: Git ignores it. Then open `http://localhost:7071/api/health`. It returns `{"status":"ok"}` when the API can reach the database.
 
 ---
 
@@ -66,6 +78,6 @@ npm run dev
 
 The project uses **Vitest** and **React Testing Library** for unit and component testing.
 ```bash
-cd frontend
+cd frontend   # or backend
 npm run test
 ```

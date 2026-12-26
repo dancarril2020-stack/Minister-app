@@ -1,0 +1,6 @@
+# Files that must not be uploaded to Azure.
+local.settings*.json
+src/
+tsconfig*.json
+.vscode/
+*.map

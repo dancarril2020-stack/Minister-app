@@ -1,7 +1,7 @@
 ## 1. Backend Project Initialization
-- [ ] 1.1 Scaffold Azure Functions TypeScript project in `/backend` with `host.json`, `package.json`, and `tsconfig.json`.
-- [ ] 1.2 Configure environment variables (`local.settings.json`) for Cosmos DB connection string and Azure Storage credentials.
-- [ ] 1.3 Setup database connection module with error handling and pooling.
+- [x] 1.1 Scaffold Azure Functions TypeScript project in `/backend` with `host.json`, `package.json`, and `tsconfig.json`.
+- [x] 1.2 Configure environment variables (`local.settings.json`) for Cosmos DB connection string and Azure Storage credentials.
+- [x] 1.3 Setup database connection module with error handling and pooling.
 
 ## 2. Data Models and Storage
 - [ ] 2.1 Implement schemas and TypeScript interfaces for User, Family, Partnership, and VisitRecord.

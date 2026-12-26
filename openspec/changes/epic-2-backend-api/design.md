@@ -13,7 +13,7 @@ The backend will reside in a top-level directory `/backend` using Azure Function
 │   │   ├── partnerships.ts
 │   │   ├── visits.ts
 │   │   └── upload.ts
-│   ├── models/           # Mongoose or TypeScript data models
+│   ├── models/           # TypeScript data models (native mongodb driver)
 │   ├── services/         # Cosmos DB & Blob Storage connectors
 │   └── utils/
 ├── host.json
