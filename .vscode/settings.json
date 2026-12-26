@@ -1,0 +1,5 @@
+{
+  // Headless Edge ignores Windows display scaling, which blurs the preview.
+  // Match this (and the same flag in launch.json) to your display scale: 1.25 = 125%.
+  "vscode-edge-devtools.browserArgs": ["--force-device-scale-factor=1.25"]
+}
