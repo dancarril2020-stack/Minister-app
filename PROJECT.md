@@ -55,6 +55,7 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 
 ### En proceso (In Progress)
 - Configurar cuentas y stack
+- **[Infra]** CI/CD pipeline (GitHub Actions + Azure) — OpenSpec: `openspec/changes/ci-cd-pipeline/`
 
 ### Backlog
 - **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
@@ -74,12 +75,14 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 ## 5.1 Technical Decisions Log
 
 - **OpenSpec structure:** Keep separate OpenSpec changes per epic (Epics 2–6) so each epic can be planned, reviewed, implemented, and archived independently.
-- **Branching, commits, and PRs:** Use `<type>/<NameInCamelCase>` branches from `main`, ask approval before deleting merged branches, and run `git pull` from `main` after merges and branch deletions. Follow DHH / 37signals standards for atomic imperative commits and concise PRs (see `GEMINI.md`).
+- **Branching, commits, and PRs:** Use `<type>/<NameInCamelCase>` branches from `main`, never let the agent merge PRs or branches (only the user merges), ask approval before deleting merged branches, and run `git pull` from `main` after merges and branch deletions. Follow DHH / 37signals standards for atomic imperative commits and concise PRs (see `GEMINI.md`).
 - **Backend & Storage (Epic 2):** Azure Functions v4 TypeScript project under `/backend`, Cosmos DB (MongoDB API), and Azure Blob Storage container `family-photos` (JPEG/PNG/WebP, max 5 MB).
 - **Authentication (Epic 3):** Bcrypt password hashing (12+ salt rounds), HS256 JWT tokens with 24-hour expiration (no refresh tokens in MVP), 1-hour password reset tokens, and `withAuth` middleware for private endpoints.
 - **Maps & Analytics (Epic 4):** Leaflet + OpenStreetMap with `@geoman-io/leaflet-geoman-free`, GeoJSON polygons/points (`2dsphere`-compatible) in Cosmos DB, and responsive `recharts` or SVG charts.
 - **Testing (Epic 5):** Vitest with React Testing Library, `@testing-library/jest-dom`, and `jsdom` environment in `frontend/`.
 - **AI Assistant (Epic 6):** Server-side `@google/genai` integration with `GEMINI_API_KEY` stored only in backend settings and anonymized context (no phone numbers or sensitive notes sent to the model).
+- **CI/CD Pipeline:** Use GitHub Actions split into immediate frontend CI (`oxlint`, blocking `vitest run` without `--passWithNoTests`, `tsc -b && vite build`) with a minimal Vitest harness pulled into Phase 1, and phased Azure CD (Static Web Apps with `frontend/staticwebapp.config.json` SPA fallback, then Azure Functions after Epic 2 using GitHub Secrets / OIDC). Keep broader test coverage in Epic 5.
+- **Documentation standard:** Follow 37signals best practices — short plain English, explain *why* and trade-offs, concrete examples, updated alongside changes, no stale docs or boilerplate (see `GEMINI.md`).
 
 
 ---
