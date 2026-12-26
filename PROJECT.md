@@ -81,7 +81,8 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 - **Maps & Analytics (Epic 4):** Leaflet + OpenStreetMap with `@geoman-io/leaflet-geoman-free`, GeoJSON polygons/points (`2dsphere`-compatible) in Cosmos DB, and responsive `recharts` or SVG charts.
 - **Testing (Epic 5):** Vitest with React Testing Library, `@testing-library/jest-dom`, and `jsdom` environment in `frontend/`.
 - **AI Assistant (Epic 6):** Server-side `@google/genai` integration with `GEMINI_API_KEY` stored only in backend settings and anonymized context (no phone numbers or sensitive notes sent to the model).
-- **CI/CD Pipeline:** Use GitHub Actions split into immediate frontend CI (`oxlint`, blocking `vitest run` without `--passWithNoTests`, `tsc -b && vite build`) with a minimal Vitest harness pulled into Phase 1, and phased Azure CD (Static Web Apps with `frontend/staticwebapp.config.json` SPA fallback, then Azure Functions after Epic 2 using GitHub Secrets / OIDC). Keep broader test coverage in Epic 5.
+- **CI/CD Pipeline:** Use GitHub Actions split into immediate frontend CI (`oxlint`, blocking `vitest run` without `--passWithNoTests`, `tsc -b && vite build`) pinned to Node.js `22.x` LTS with a minimal Vitest harness pulled into Phase 1, and phased Azure CD (Static Web Apps with `frontend/staticwebapp.config.json` SPA fallback, then Azure Functions after Epic 2 using GitHub Secrets / OIDC). Keep broader test coverage in Epic 5.
+- **Dark Mode:** Planned in `openspec/specs/ui_layout.yaml`, `PROJECT.md`, and `README.md`; not yet wired into `frontend/tailwind.config.js`.
 - **Documentation standard:** Follow 37signals best practices — short plain English, explain *why* and trade-offs, concrete examples, updated alongside changes, no stale docs or boilerplate (see `GEMINI.md`).
 
 

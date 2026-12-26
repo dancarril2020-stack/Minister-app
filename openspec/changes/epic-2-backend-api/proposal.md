@@ -29,6 +29,6 @@ The application currently relies entirely on static mock data in the frontend. T
 
 ## Impact
 
-- Adds backend codebase under `api/` (Azure Functions).
+- Adds backend codebase under `backend/` (Azure Functions).
 - Replaces static mock data in `frontend/src/data/` with API service calls.
 - Adds new views for Directory Management (`/directory`) and Member/Family Creation (`/directory/new`, `/directory/edit/:id`).

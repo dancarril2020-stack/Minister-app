@@ -18,7 +18,7 @@ layout:
       fixed: true
       style: glassmorphism
   themes:
-    dark_mode: unsupported
+    dark_mode: planned # Matches PROJECT.md and README.md; not yet wired in tailwind.config.js
     colors:
       primary: Navy (#002B49)
       accent: Maroon (#8B1C4B)

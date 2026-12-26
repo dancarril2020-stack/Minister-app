@@ -48,6 +48,7 @@ before hitting Cosmos DB handlers.
 - Giant mixed commits or forced per-file splits of one logical change.
 
 **Pull Requests (DHH / 37signals Standard)**
+- Always include an explicit title and description when opening/creating a PR (e.g., via `gh pr create --title ... --body ...`).
 - Keep PRs small and focused on one goal.
 - Use a plain, imperative title summarizing the change.
 - Keep the body concise with: **Why**, **What changed**, **Trade-offs / Decisions**, and **How to verify** (include screenshots for UI changes).
