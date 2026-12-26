@@ -5,8 +5,8 @@
 
 ## 2. Data Models and Storage
 - [x] 2.1 Implement schemas and TypeScript interfaces for User, Member, Family, Partnership, and VisitRecord.
-- [ ] 2.2 Implement Azure Blob Storage service for handling private file uploads and 1-hour photo links.
-- [ ] 2.3 Implement HTTP trigger function `POST /api/upload` for multipart or base64 image uploads.
+- [x] 2.2 Implement Azure Blob Storage service for handling private file uploads and 1-hour photo links.
+- [x] 2.3 Implement HTTP trigger function `POST /api/upload` for multipart image uploads.
 
 ## 3. CRUD HTTP Triggers
 - [ ] 3.1 Implement Users HTTP trigger (`GET /api/users`, `POST /api/users`, `PUT /api/users/{id}`, `DELETE /api/users/{id}`).

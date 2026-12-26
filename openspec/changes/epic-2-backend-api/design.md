@@ -42,7 +42,9 @@ All records also have `createdAt` and `updatedAt`.
 - Azure Blob Storage container: `family-photos`.
 - The container is private. The API returns SAS links that expire after 1 hour, because these are photos of real families. The cost is that a screen left open longer must reload its photos.
 - Records store the file name (`photoName`), never a link.
-- Max file size: 5MB, accepted formats: JPEG, PNG, WebP.
+- Max file size: 5MB, accepted formats: JPEG, PNG, WebP. The API checks the file content, because names and headers can lie.
+- Uploads use multipart forms, not base64, which would make each photo a third larger.
+- Photos are uploaded before the record is saved, so an abandoned form leaves an unused photo behind. Acceptable at this scale.
 
 ## 4. Frontend Integration
 
