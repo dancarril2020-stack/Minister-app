@@ -13,7 +13,7 @@
 - [ ] 2.4 Verify production deployment and deep-link route refresh (`/formation`, `/partnership/1`) on Azure Static Web Apps.
 
 ## 3. Phase 3: Backend Deployment & Epic Hooks
-- [ ] 3.1 After Epic 2 creates `/backend`, add a `backend-ci` job to `.github/workflows/ci.yml`.
+- [x] 3.1 After Epic 2 creates `/backend`, add a `backend-ci` job to `.github/workflows/ci.yml`.
 - [ ] 3.2 Configure Azure OIDC federated credentials (or publish profile fallback) as GitHub secrets.
 - [ ] 3.3 Create `.github/workflows/deploy-backend.yml` triggered on `main` pushes matching `backend/**`.
 - [ ] 3.4 Expand unit and component test coverage across remaining views in Epic 5 (already enforced by CI).
