@@ -76,11 +76,20 @@ connecting the frontend CRUD views to live data.
 2. Sign in via `POST /api/auth/login` and retry with bearer token -> expect `200`.
 ```
 
+**Documentation (37signals Standard)**
+- Write short, plain English. Cut filler, buzzwords, and boilerplate.
+- Explain **why**, decisions, and trade-offs. Do not restate what the code already makes obvious.
+- Keep docs close to the code and update them in the same change when behavior or decisions shift.
+- Prefer concrete examples and direct headings over long templates.
+- Delete or update stale documentation instead of leaving it to rot.
+
 **Branches**
 For each new feature, update, documentation, or fix, create a new branch from `main` using the following format: `<type>/<NameInCamelCase>`:
 - `feature/<FeatureName>` (e.g. `feature/FamilyProgressCheckList`)
 - `update/<UpdateName>` (e.g. `update/MetricCardsLayout`)
 - `doc/<DocName>` (e.g. `doc/ApiDocumentation`)
 - `fix/<FixName>` (e.g. `fix/NavbarZIndex`)
+
+Never merge PRs or branches into `main`. Only the user merges PRs.
 
 After the feature/update/doc/fix is completed and merged, the agent must ask for permission to delete the branch, and delete it only if approved. After deleting the branch and after any merge, the agent must run `git pull` from `main`.
