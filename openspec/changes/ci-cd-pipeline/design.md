@@ -18,7 +18,7 @@ Splitting CI from CD prevents blocked work before Azure resources exist:
    - Triggers: `pull_request` targeting `main`, `push` to `main`.
    - Permissions: `contents: read` (least privilege).
    - Concurrency: cancel stale runs per branch/PR ref.
-   - Node.js version: LTS (`20.x` or `22.x`) with `cache: npm` and `cache-dependency-path: frontend/package-lock.json`.
+   - Node.js version: LTS `22.x` with `cache: npm` and `cache-dependency-path: frontend/package-lock.json`.
    - Working directory: `frontend/`.
    - Steps:
      1. `npm ci`

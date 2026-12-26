@@ -14,8 +14,7 @@ The repository currently has no automated CI/CD checks or deployment workflows. 
 ## Capabilities
 
 ### New Capabilities
-- `ci-pipeline`: Automated lint, type-check, and production build checks on PRs and pushes to `main`.
-- `cd-deployment`: Automated deployments for Azure Static Web Apps (frontend) and Azure Functions (backend) with SPA fallback routing.
+- `ci-cd`: Automated frontend CI checks (lint, tests, type-check, build) and phased Azure deployments (Static Web Apps and Functions) with SPA fallback routing.
 
 ### Modified Capabilities
 - `epic-5-testing-suite`: Builds broader component and unit test coverage on top of the minimal Vitest harness introduced here.

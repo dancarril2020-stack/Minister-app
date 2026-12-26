@@ -1,6 +1,6 @@
 ## Purpose
 
-TBD
+Defines the persistent top and bottom navigation chrome shared across primary views of the mobile-first PWA.
 
 ## Requirements
 
