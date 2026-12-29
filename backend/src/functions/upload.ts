@@ -1,6 +1,7 @@
 // POST /api/upload: stores one photo sent as the "photo" field of a multipart form.
 // Records keep the returned photoName; photoUrl is a temporary link for previewing it.
 import { app, type HttpRequest, type HttpResponseInit, type InvocationContext } from '@azure/functions';
+import { removePhotoMetadata } from '../services/photoCleaner.js';
 import { createPhotoUrl, detectPhotoExtension, savePhoto } from '../services/photoStorage.js';
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -27,8 +28,16 @@ export async function upload(request: HttpRequest, context: InvocationContext): 
   const extension = detectPhotoExtension(bytes);
   if (!extension) return fail(415, 'The photo must be a JPEG, PNG or WebP image');
 
+  let cleaned;
   try {
-    const photoName = await savePhoto(bytes, extension);
+    cleaned = await removePhotoMetadata(bytes);
+  } catch (error) {
+    context.warn('Photo could not be processed', error);
+    return fail(415, 'The photo is damaged or its dimensions are too large');
+  }
+
+  try {
+    const photoName = await savePhoto(cleaned, extension);
     return { status: 201, jsonBody: { photoName, photoUrl: await createPhotoUrl(photoName) } };
   } catch (error) {
     context.error('Photo upload failed', error);
