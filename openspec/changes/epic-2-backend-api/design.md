@@ -45,11 +45,15 @@ All records also have `createdAt` and `updatedAt`.
 - Max file size: 5MB, accepted formats: JPEG, PNG, WebP. The API checks the file content, because names and headers can lie.
 - The API re-encodes every photo with `sharp` before storing it, because phone photos can carry the GPS position of a family's home. The cost is a slight quality loss and a native dependency, so deploys must install packages on the same platform as Azure.
 - Photo links only work over HTTPS, except with the local emulator, which has none.
-- Until Epic 3 adds `withAuth`, the upload endpoint requires an Azure function key. The key must not go in the frontend, so the app cannot upload photos online before then.
 - Uploads use multipart forms, not base64, which would make each photo a third larger.
 - Photos are uploaded before the record is saved, so an abandoned form leaves an unused photo behind. Acceptable at this scale.
 
-## 4. Frontend Integration
+## 4. Access Control
+
+- Until Epic 3 adds `withAuth`, every endpoint except `GET /api/health` requires an Azure function key. The key must not go in the frontend, so the online app cannot use the API before then. Local development is unaffected.
+- The users endpoints reject requests that include `role`, and new users are always `manager`. Otherwise, anyone allowed to edit a user could make themselves an admin. Epic 3 adds a separate, admin-only way to change roles.
+
+## 5. Frontend Integration
 
 - Create `frontend/src/services/apiClient.ts` configuring `fetch` or `axios` with base URL from environment variables (`VITE_API_URL`).
 - Build Screen 06 (`Gestión CRUD`) as `DirectoryView.tsx` with search, zone filtering, and edit/delete actions.
