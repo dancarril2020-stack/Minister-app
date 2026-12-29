@@ -1,9 +1,11 @@
 // Stores photos in a private Azure Blob Storage container and creates temporary links to them.
 import { randomUUID } from 'node:crypto';
-import { BlobSASPermissions, BlobServiceClient, type ContainerClient } from '@azure/storage-blob';
+import { BlobSASPermissions, BlobServiceClient, SASProtocol, type ContainerClient } from '@azure/storage-blob';
 import { getStorageConfig } from './config.js';
 
 const LINK_LIFETIME_MS = 60 * 60 * 1000;
+// The fixed account name of Azurite, the local emulator, which has no HTTPS.
+const EMULATOR_ACCOUNT = 'devstoreaccount1';
 
 const CONTENT_TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as const;
 export type PhotoExtension = keyof typeof CONTENT_TYPES;
@@ -50,10 +52,12 @@ export async function savePhoto(bytes: Buffer, extension: PhotoExtension): Promi
   return photoName;
 }
 
-/** Returns a read-only link to one photo that stops working after an hour. */
+/** Returns a read-only, HTTPS-only link to one photo that stops working after an hour. */
 export function createPhotoUrl(photoName: string): Promise<string> {
-  return getContainer().getBlobClient(photoName).generateSasUrl({
+  const blob = getContainer().getBlobClient(photoName);
+  return blob.generateSasUrl({
     permissions: BlobSASPermissions.parse('r'),
     expiresOn: new Date(Date.now() + LINK_LIFETIME_MS),
+    protocol: blob.accountName === EMULATOR_ACCOUNT ? SASProtocol.HttpsAndHttp : SASProtocol.Https,
   });
 }
