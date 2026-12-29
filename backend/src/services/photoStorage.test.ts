@@ -32,6 +32,15 @@ it('creates a read-only link to one photo that expires in an hour', async () => 
   expect(url.searchParams.get('se')).toBe('2026-12-26T13:00:00Z');
 });
 
+it.each([
+  ['only HTTPS in Azure', 'https', 'DefaultEndpointsProtocol=https;AccountName=example;AccountKey=ZmFrZQ==;EndpointSuffix=core.windows.net'],
+  ['only HTTPS even if Azure is misconfigured', 'https', 'DefaultEndpointsProtocol=http;AccountName=example;AccountKey=ZmFrZQ==;EndpointSuffix=core.windows.net'],
+  ['HTTP with the local emulator', 'https,http', 'UseDevelopmentStorage=true'],
+])('allows %s', async (_case, protocol, connectionString) => {
+  vi.stubEnv('STORAGE_CONNECTION_STRING', connectionString);
+  expect(new URL(await createPhotoUrl('a.jpg')).searchParams.get('spr')).toBe(protocol);
+});
+
 it('generates names that the data models accept', () => {
   expect(photoNameSchema.safeParse(`${crypto.randomUUID()}.webp`).success).toBe(true);
 });
