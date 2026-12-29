@@ -6,10 +6,12 @@ The application is restricted to 3 administrator managers. We need a secure, cus
 
 - Implement user authentication with password hashing using Bcrypt.
 - Generate and verify signed JWT tokens for protected API endpoints.
-- Provide endpoints for `POST /api/auth/login`, `POST /api/auth/forgot-password`, and `POST /api/auth/reset-password`.
+- Provide endpoints for `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/forgot-password`, and `POST /api/auth/reset-password`.
+- Limit repeated login and password reset attempts.
+- Let only admins create users, delete users, or change roles.
 - Implement authentication middleware in Azure Functions to guard routes.
 - Build Screen 01 (`LoginView.tsx`) with password recovery modal/view.
-- Add frontend auth context/store with token persistence and route guarding.
+- Keep the session in an `HttpOnly` cookie, and add a frontend auth context with route guarding.
 
 ## Capabilities
 
