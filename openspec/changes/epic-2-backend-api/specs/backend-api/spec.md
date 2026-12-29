@@ -25,6 +25,10 @@ The backend API SHALL store uploaded photos in a private Azure Blob Storage cont
 - **WHEN** an administrator uploads an image file (PNG/JPEG)
 - **THEN** the service saves the file to the blob container and returns its photo name and a temporary link.
 
+#### Scenario: Uploading without authorization
+- **WHEN** a request to the deployed upload endpoint has no valid credentials
+- **THEN** it is rejected with HTTP 401 and nothing is stored.
+
 #### Scenario: Opening a photo link without HTTPS
 - **WHEN** a photo link is opened over plain HTTP outside local development
 - **THEN** the storage service denies access.

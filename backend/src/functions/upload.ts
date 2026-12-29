@@ -36,5 +36,6 @@ export async function upload(request: HttpRequest, context: InvocationContext): 
   }
 }
 
-// Epic 3 must wrap this in withAuth before the API goes online.
-app.http('upload', { methods: ['POST'], authLevel: 'anonymous', handler: upload });
+// Azure rejects calls without the function key. The key must never reach the frontend, where anyone
+// could read it, so Epic 3 must replace it with withAuth before the app can upload photos online.
+app.http('upload', { methods: ['POST'], authLevel: 'function', handler: upload });

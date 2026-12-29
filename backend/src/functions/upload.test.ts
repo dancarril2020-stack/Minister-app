@@ -1,14 +1,23 @@
 // Tests for upload validation and responses, with storage mocked.
-import { HttpRequest, type InvocationContext } from '@azure/functions';
+import { app, HttpRequest, type InvocationContext } from '@azure/functions';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { savePhoto } from '../services/photoStorage.js';
 import { upload } from './upload.js';
 
+// Records how the endpoint is registered, which happens when upload.ts is imported.
+vi.mock('@azure/functions', async (importOriginal) => {
+  const azure = await importOriginal<typeof import('@azure/functions')>();
+  vi.spyOn(azure.app, 'http').mockReturnValue();
+  return azure;
+});
 vi.mock('../services/photoStorage.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../services/photoStorage.js')>()),
   savePhoto: vi.fn(),
   createPhotoUrl: vi.fn(async (name: string) => `https://storage.test/${name}?sig=x`),
 }));
+
+// Copied now because Vitest clears recorded calls before each test.
+const registrations = [...vi.mocked(app.http).mock.calls];
 
 const MB = 1024 * 1024;
 const context = { error: vi.fn() } as unknown as InvocationContext;
@@ -32,6 +41,10 @@ async function send(field: string, value: Blob | string) {
 
 beforeEach(() => {
   vi.mocked(savePhoto).mockReset().mockResolvedValue('new.jpg');
+});
+
+it('cannot be called without a key', () => {
+  expect(registrations).toEqual([['upload', expect.objectContaining({ authLevel: 'function' })]]);
 });
 
 it('stores a photo and returns its name and link', async () => {
