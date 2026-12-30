@@ -16,7 +16,7 @@ export function BaseLayout() {
     return '';
   };
 
-  const showBackButton = location.pathname.startsWith('/partnership/') || location.pathname.startsWith('/formation');
+  const showBackButton = ['/partnership/', '/formation', '/directory'].some((path) => location.pathname.startsWith(path));
 
   return (
     <div className="min-h-screen bg-[#F3F2EB] flex flex-col">

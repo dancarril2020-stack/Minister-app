@@ -6,6 +6,9 @@ import { DashboardView } from './pages/DashboardView';
 import { PartnershipList } from './pages/PartnershipList';
 import { PartnershipDetail } from './pages/PartnershipDetail';
 import { FormationView } from './pages/FormationView';
+import { DirectoryView } from './pages/DirectoryView';
+import { FamilyFormView } from './pages/FamilyFormView';
+import { MemberFormView } from './pages/MemberFormView';
 
 // Placeholder Pages
 const MapView = () => <div className="mt-4 p-6 bg-white border border-[#E5E5E0] rounded-2xl shadow-sm text-center"><h2 className="text-xl font-bold text-[#002B49]">Zone Map</h2><p className="text-sm text-[#595959] mt-2">Interactive map view coming soon.</p></div>;
@@ -24,6 +27,11 @@ function App() {
           <Route path="/analytics" element={<AnalyticsView />} />
           <Route path="/ai" element={<AiView />} />
           <Route path="/partnership/:id" element={<PartnershipDetail />} />
+          <Route path="/directory" element={<DirectoryView />} />
+          <Route path="/directory/new" element={<FamilyFormView />} />
+          <Route path="/directory/edit/:id" element={<FamilyFormView />} />
+          <Route path="/directory/members/new" element={<MemberFormView />} />
+          <Route path="/directory/members/edit/:id" element={<MemberFormView />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

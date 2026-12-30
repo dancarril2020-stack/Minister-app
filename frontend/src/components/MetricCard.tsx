@@ -1,28 +1,24 @@
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import type { Metric } from '../data/mockDashboard';
+// Dashboard card that compares a count with its total.
+
+export interface Metric {
+  id: string;
+  title: string;
+  value: number;
+  total: number;
+}
 
 interface MetricCardProps {
   metric: Metric;
 }
 
 export function MetricCard({ metric }: MetricCardProps) {
-  const percentage = Math.round((metric.value / metric.total) * 100);
-  
-  const TrendIcon = 
-    metric.trend === 'up' ? TrendingUp : 
-    metric.trend === 'down' ? TrendingDown : Minus;
-
-  const trendColor = 
-    metric.trend === 'up' ? 'text-green-600' : 
-    metric.trend === 'down' ? 'text-red-600' : 'text-[#595959]';
+  // With no records yet, dividing by zero would show "NaN%".
+  const percentage = metric.total > 0 ? Math.round((metric.value / metric.total) * 100) : 0;
 
   return (
     <div className="bg-white border border-[#E5E5E0] rounded-2xl shadow-sm p-3.5 flex flex-col justify-between hover:shadow transition-shadow">
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="text-xs font-semibold text-[#595959] uppercase tracking-wide">{metric.title}</h3>
-        <TrendIcon size={15} className={trendColor} />
-      </div>
-      
+      <h3 className="text-xs font-semibold text-[#595959] uppercase tracking-wide mb-2">{metric.title}</h3>
+
       <div className="flex items-baseline justify-between mt-1">
         <div>
           <span className="text-2xl font-bold font-serif text-[#002B49]">{metric.value}</span>

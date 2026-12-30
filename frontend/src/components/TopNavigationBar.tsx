@@ -15,6 +15,7 @@ export function TopNavigationBar({ title, showBack = false }: TopNavigationBarPr
         {showBack && (
           <button 
             onClick={() => navigate(-1)}
+            aria-label="Volver"
             className="p-1.5 -ml-1.5 rounded-full hover:bg-white/60 transition-colors"
           >
             <ArrowLeft size={20} className="text-[#002B49]" />
