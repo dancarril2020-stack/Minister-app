@@ -51,6 +51,16 @@ jobs:
   backend-ci:
     name: backend-ci
     runs-on: ubuntu-latest
+    # The endpoint tests run against a real database. Same version as backend/compose.yaml.
+    services:
+      mongo:
+        image: mongo:7.0
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: backend

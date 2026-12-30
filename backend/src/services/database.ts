@@ -5,7 +5,15 @@ import { getDatabaseConfig } from './config.js';
 // Reused across invocations: a client per request would exhaust Cosmos DB connections.
 let connection: Promise<MongoClient> | undefined;
 
-async function connect(connectionString: string): Promise<MongoClient> {
+/** Rules that only the database can enforce when two requests arrive at once. */
+async function createIndexes(database: Db): Promise<void> {
+  await database.collection('users').createIndex({ email: 1 }, { unique: true });
+  await database
+    .collection('visits')
+    .createIndex({ partnershipId: 1, familyId: 1, year: 1, month: 1 }, { unique: true });
+}
+
+async function connect(connectionString: string, databaseName: string): Promise<MongoClient> {
   const client = new MongoClient(connectionString, {
     maxPoolSize: 10,
     // Drop idle connections before Azure does, so requests never pick up a dead one.
@@ -16,7 +24,10 @@ async function connect(connectionString: string): Promise<MongoClient> {
     retryWrites: false,
   });
   try {
-    return await client.connect();
+    await client.connect();
+    // Does nothing when the indexes already exist.
+    await createIndexes(client.db(databaseName));
+    return client;
   } catch (error) {
     await client.close();
     throw error;
@@ -27,7 +38,7 @@ async function connect(connectionString: string): Promise<MongoClient> {
 export async function getDatabase(): Promise<Db> {
   const { connectionString, databaseName } = getDatabaseConfig();
   // Cache the promise, not the client, so concurrent first requests share one connection.
-  connection ??= connect(connectionString).catch((error: unknown) => {
+  connection ??= connect(connectionString, databaseName).catch((error: unknown) => {
     // Forget the failure so the next request can retry.
     connection = undefined;
     throw error;

@@ -10,4 +10,7 @@ export const partnershipSchema = z.strictObject({
   active: z.boolean().default(true),
 });
 
+/** Updates must state these fields, so leaving one out cannot silently unassign every family. */
+export const partnershipUpdateSchema = partnershipSchema.extend({ families: uniqueIds, active: z.boolean() });
+
 export type Partnership = Stored<z.infer<typeof partnershipSchema>>;

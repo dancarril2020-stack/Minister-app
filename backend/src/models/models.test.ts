@@ -19,12 +19,12 @@ const visit = {
 
 describe('user', () => {
   it('normalizes the email', () => {
-    const user = userSchema.parse({ name: ' Ana ', email: ' Ana@Example.com ', role: 'manager' });
-    expect(user).toEqual({ name: 'Ana', email: 'ana@example.com', role: 'manager' });
+    const user = userSchema.parse({ name: ' Ana ', email: ' Ana@Example.com ' });
+    expect(user).toEqual({ name: 'Ana', email: 'ana@example.com' });
   });
 
-  it('rejects roles without app access', () => {
-    expect(userSchema.safeParse({ name: 'Ana', email: 'a@b.co', role: 'member' }).success).toBe(false);
+  it('rejects a role, which nobody may set yet', () => {
+    expect(userSchema.safeParse({ name: 'Ana', email: 'a@b.co', role: 'manager' }).success).toBe(false);
   });
 });
 

@@ -1,12 +1,12 @@
 // VisitRecord: one partnership's report on one family for one month.
 import { z } from 'zod';
-import { longText, recordId, type Stored } from './common.js';
+import { longText, month, recordId, year, type Stored } from './common.js';
 
 export const visitRecordSchema = z.strictObject({
   partnershipId: recordId,
   familyId: recordId,
-  month: z.int().min(1).max(12),
-  year: z.int().min(2000).max(2100),
+  month,
+  year,
   checklist: z.strictObject({
     scriptureReading: z.boolean(),
     prayer: z.boolean(),
