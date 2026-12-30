@@ -11,6 +11,17 @@ The backend API SHALL expose RESTful HTTP endpoints for managing Users, Members 
 - **WHEN** an authenticated request requests the families list
 - **THEN** the API returns HTTP 200 with all families and their current assignment status.
 
+#### Scenario: Setting a role through the users endpoints
+- **WHEN** a request to create or update a user includes `role`
+- **THEN** the API returns HTTP 400 and changes nothing.
+
+### Requirement: Restricted API Access
+The deployed backend API SHALL reject requests without valid credentials on every endpoint except the health check.
+
+#### Scenario: Calling an endpoint without credentials
+- **WHEN** a request without valid credentials reaches any endpoint other than `GET /api/health`
+- **THEN** it is rejected with HTTP 401 and no data is returned or changed.
+
 ### Requirement: Partnership and Visit Endpoints
 The backend API SHALL expose RESTful HTTP endpoints for managing Partnerships and recording Visits.
 
