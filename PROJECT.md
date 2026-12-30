@@ -57,9 +57,9 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 - Configurar cuentas y stack
 - **[Infra]** CI/CD pipeline (GitHub Actions + Azure) — OpenSpec: `openspec/changes/ci-cd-pipeline/`
 - **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
+- **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
 
 ### Backlog
-- **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
 - **[Epic 3]** Sistema Login (JWT y Bcrypt) — OpenSpec: `openspec/changes/epic-3-auth-system/`
 - **[Epic 3]** [NUEVO] Flujo de Recuperación de Contraseña
 - **[Epic 4]** Mapa interactivo con División de Zonas — OpenSpec: `openspec/changes/epic-4-maps-analytics/` *(Nota: Ya existe un prototipo funcional en `C:/Users/dan-b/Documents/igreja/quoum/cuadro_ministracion/index.html` que incluye Leaflet, Geoman y drag-and-drop. Se integrará y refactorizará a React/Tailwind en esta fase).*

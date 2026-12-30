@@ -9,16 +9,16 @@
 - [x] 2.3 Implement HTTP trigger function `POST /api/upload` for multipart image uploads.
 
 ## 3. CRUD HTTP Triggers
-- [ ] 3.1 Implement Users HTTP trigger (`GET /api/users`, `POST /api/users`, `PUT /api/users/{id}`, `DELETE /api/users/{id}`). Reject requests that include `role`; new users are managers.
-- [ ] 3.2 Implement Families HTTP trigger (`GET /api/families`, `POST /api/families`, `PUT /api/families/{id}`, `DELETE /api/families/{id}`).
-- [ ] 3.3 Implement Partnerships HTTP trigger (`GET /api/partnerships`, `POST /api/partnerships`, `PUT /api/partnerships/{id}`).
-- [ ] 3.4 Implement Visits HTTP trigger (`GET /api/visits`, `POST /api/visits`).
-- [ ] 3.5 Implement Members HTTP trigger (`GET /api/members`, `POST /api/members`, `PUT /api/members/{id}`, `DELETE /api/members/{id}`).
-- [ ] 3.6 Require a function key on every endpoint except `GET /api/health`, with a test that fails if one is left public.
+- [x] 3.1 Implement Users HTTP trigger (`GET /api/users`, `POST /api/users`, `PUT /api/users/{id}`, `DELETE /api/users/{id}`). Reject requests that include `role`; new users are managers.
+- [x] 3.2 Implement Families HTTP trigger (`GET /api/families`, `POST /api/families`, `PUT /api/families/{id}`, `DELETE /api/families/{id}`).
+- [x] 3.3 Implement Partnerships HTTP trigger (`GET /api/partnerships`, `POST /api/partnerships`, `PUT /api/partnerships/{id}`).
+- [x] 3.4 Implement Visits HTTP trigger (`GET /api/visits`, `POST /api/visits`).
+- [x] 3.5 Implement Members HTTP trigger (`GET /api/members`, `POST /api/members`, `PUT /api/members/{id}`, `DELETE /api/members/{id}`).
+- [x] 3.6 Require a function key on every endpoint except `GET /api/health`, with a test that fails if one is left public.
 
 ## 4. Frontend Management Views & API Client
-- [ ] 4.1 Create `frontend/src/services/apiClient.ts` with typed fetchers for all endpoints.
-- [ ] 4.2 Connect `DashboardView`, `PartnershipList`, and `PartnershipDetail` to live API endpoints.
-- [ ] 4.3 Implement `DirectoryView.tsx` (Screen 06 Gestión CRUD) with search and zone filter.
-- [ ] 4.4 Implement `FamilyFormView.tsx` (Screen 07 Formulario) with image uploader and validation.
-- [ ] 4.5 Register new routes in `App.tsx` and verify mobile navigation flow.
+- [x] 4.1 Create `frontend/src/services/apiClient.ts` with typed fetchers for all endpoints.
+- [x] 4.2 Connect `DashboardView`, `PartnershipList`, and `PartnershipDetail` to live API endpoints.
+- [x] 4.3 Implement `DirectoryView.tsx` (Screen 06 Gestión CRUD) with search and zone filter.
+- [x] 4.4 Implement `FamilyFormView.tsx` (Screen 07 Formulario) with image uploader and validation.
+- [x] 4.5 Register new routes in `App.tsx` and verify mobile navigation flow.
