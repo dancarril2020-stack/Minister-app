@@ -232,24 +232,47 @@ describe('visits', () => {
 });
 
 describe('deleting', () => {
-  it('a family also erases its visits, assignment and photo', async () => {
+  it('a family erases its assignment and photo, but keeps its visits under its name', async () => {
     const familyId = await addFamily('Pérez', { photoName: 'perez.jpg' });
     const { id } = await addPartnership([familyId]);
-    await visit(id, familyId);
+    await visit(id, familyId, { notes: 'All well', visitedAt: '2026-12-20T18:00:00Z' });
     // The family must go even when storage is down.
     vi.mocked(deletePhoto).mockRejectedValueOnce(new Error('offline'));
     expect((await call('DELETE', `families/${familyId}`)).status).toBe(204);
     expect(deletePhoto).toHaveBeenCalledWith('perez.jpg');
-    expect((await call('GET', 'visits')).body).toEqual([]);
+    expect((await call('GET', 'families')).body).toEqual([]);
+    expect((await call('GET', 'visits')).body).toMatchObject([
+      { familyId, familyName: 'Pérez', notes: 'All well', visitedAt: '2026-12-20T18:00:00.000Z', checklist },
+    ]);
     expect((await call('GET', `partnerships?${december}`)).body[0].families).toEqual([]);
   });
 
-  it('a member waits until the partnership is inactive', async () => {
-    const { id, data } = await addPartnership();
-    const memberId = data.companions[0];
-    expect((await call('DELETE', `members/${memberId}`)).status).toBe(409);
-    await call('PUT', `partnerships/${id}?${december}`, { ...data, active: false });
+  it('a member leaves the companion alone, who can still receive families and report visits', async () => {
+    const familyId = await addFamily('Pérez');
+    const { id, data } = await addPartnership([familyId]);
+    const [memberId, companionId] = data.companions;
     expect((await call('DELETE', `members/${memberId}`)).status).toBe(204);
-    expect((await call('GET', `partnerships?${december}`)).body[0].companions).toMatchObject([{ name: 'Andrea' }]);
+    expect((await call('GET', `partnerships?${december}`)).body).toMatchObject([
+      { id, active: true, companions: [{ name: 'Andrea' }], families: [{ id: familyId }] },
+    ]);
+    const families = [familyId, await addFamily('Soto')];
+    const update = { ...data, companions: [companionId], families };
+    expect((await call('PUT', `partnerships/${id}?${december}`, update)).status).toBe(200);
+    expect((await visit(id, familyId)).status).toBe(200);
+  });
+
+  it('the last member makes the partnership inactive, but keeps its visits', async () => {
+    const familyId = await addFamily('Pérez');
+    const { id, data } = await addPartnership([familyId]);
+    const other = await addPartnership();
+    await visit(id, familyId);
+    for (const memberId of data.companions) await call('DELETE', `members/${memberId}`);
+    const { body } = await call('GET', `partnerships?${december}`);
+    const isActive = (partnershipId: string) =>
+      body.find((item: { id: string }) => item.id === partnershipId).active;
+    expect(isActive(id)).toBe(false);
+    expect(isActive(other.id)).toBe(true);
+    expect((await call('GET', 'families')).body[0].status).toBe('unassigned');
+    expect((await call('GET', 'visits')).body).toHaveLength(1);
   });
 });

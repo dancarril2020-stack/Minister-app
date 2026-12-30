@@ -18,4 +18,5 @@ export const visitRecordSchema = z.strictObject({
   visitedAt: z.iso.datetime().transform((value) => new Date(value)).nullable().default(null),
 });
 
-export type VisitRecord = Stored<z.infer<typeof visitRecordSchema>>;
+/** The API adds the family's name when the family is deleted, so its reports can still be recognized. */
+export type VisitRecord = Stored<z.infer<typeof visitRecordSchema>> & { familyName?: string };

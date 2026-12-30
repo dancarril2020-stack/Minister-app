@@ -93,7 +93,7 @@ function FamilyForm({ family, partnerships }: { family?: Family; partnerships: P
       backTo="/directory?tab=families"
       onSave={save}
       onDelete={() => api.deleteFamily(family!.id)}
-      deleteWarning="¿Eliminar esta familia? También se borrarán su foto y todos sus reportes de visita. No se puede deshacer."
+      deleteWarning="¿Eliminar esta familia y su foto? Sus reportes de visita se conservarán. No se puede deshacer."
     >
       <PhotoPicker savedUrl={family?.photoUrl} onPick={pickPhoto} />
       <Field label="Nombre de la familia">

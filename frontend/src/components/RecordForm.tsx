@@ -94,7 +94,6 @@ const describeError = (error: unknown) => {
   if (error.status === 0) return 'No se pudo conectar con el servidor. Tus datos siguen aquí.';
   if (error.status === 400) return 'Revisa los datos: hay campos que no son válidos.';
   if (error.status === 404) return 'Este registro ya no existe.';
-  if (error.status === 409) return 'Pertenece a un compañerismo activo. Cámbialo antes de eliminarlo.';
   if (error.status === 413 || error.status === 415) return 'No se pudo usar esa foto. Prueba con otra.';
   return 'No se pudo completar. Inténtalo de nuevo.';
 };

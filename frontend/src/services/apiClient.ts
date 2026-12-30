@@ -148,7 +148,7 @@ export const api = {
   listFamilies: () => request<Family[]>('GET', 'families'),
   createFamily: (data: FamilyInput) => request<Family>('POST', 'families', data),
   updateFamily: (id: string, data: FamilyInput) => request<Family>('PUT', `families/${id}`, data),
-  /** Also erases the family's visit reports. */
+  /** Keeps the family's visit reports. */
   deleteFamily: (id: string) => request<void>('DELETE', `families/${id}`),
 
   listPartnerships: (period: Period) => request<Partnership[]>('GET', `partnerships?${query(period)}`),

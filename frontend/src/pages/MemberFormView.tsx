@@ -6,22 +6,42 @@ import { Field, Input, PhoneInput, PhotoPicker, RecordForm, Select } from '../co
 import { zones } from '../data/zones';
 import { useApi } from '../hooks/useApi';
 import { usePhotoUpload } from '../hooks/usePhotoUpload';
-import { api, type Member, type MemberInput } from '../services/apiClient';
+import { api, type Member, type MemberInput, type Partnership } from '../services/apiClient';
+import { getCurrentPeriod, getPairName } from '../utils/people';
+
+interface MemberData {
+  member?: Member;
+  /** The active partnership this member belongs to. */
+  partnership?: Partnership;
+}
 
 export function MemberFormView() {
   const { id } = useParams<{ id: string }>();
-  const load = useCallback(async () => {
-    const members = id ? await api.listMembers() : [];
-    return { member: members.find((member) => member.id === id) };
+  const load = useCallback(async (): Promise<MemberData> => {
+    if (!id) return {};
+    const [members, partnerships] = await Promise.all([api.listMembers(), api.listPartnerships(getCurrentPeriod())]);
+    const member = members.find((item) => item.id === id);
+    return { member, partnership: partnerships.find((item) => item.id === member?.partnershipId) };
   }, [id]);
   const { data, failed, retry } = useApi(load);
 
   if (!data) return <LoadStatus failed={failed} onRetry={retry} />;
   if (id && !data.member) return <p className="p-8 text-center text-[#595959]">Este ministrante no existe.</p>;
-  return <MemberForm key={id} member={data.member} />;
+  return <MemberForm key={id} {...data} />;
 }
 
-function MemberForm({ member }: { member?: Member }) {
+/** Explains what deleting this member does to their partnership. */
+function getDeleteWarning({ member, partnership }: MemberData) {
+  const others = partnership?.companions.filter(({ id }) => id !== member?.id);
+  const effect = !others
+    ? ''
+    : others.length > 0
+      ? `En su compañerismo quedará solo ${getPairName({ companions: others })}. `
+      : 'Su compañerismo quedará inactivo y sus familias, sin asignar. ';
+  return `¿Eliminar este ministrante y su foto? ${effect}No se puede deshacer.`;
+}
+
+function MemberForm({ member, partnership }: MemberData) {
   const [name, setName] = useState(member?.name ?? '');
   const [phone, setPhone] = useState(member?.phone ?? '');
   const [zoneId, setZoneId] = useState(member?.zoneId ?? '');
@@ -45,7 +65,7 @@ function MemberForm({ member }: { member?: Member }) {
       backTo="/directory?tab=members"
       onSave={save}
       onDelete={() => api.deleteMember(member!.id)}
-      deleteWarning="¿Eliminar este ministrante y su foto? No se puede deshacer."
+      deleteWarning={getDeleteWarning({ member, partnership })}
     >
       <PhotoPicker savedUrl={member?.photoUrl} onPick={pickPhoto} />
       <Field label="Nombre">

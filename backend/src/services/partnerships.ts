@@ -1,4 +1,5 @@
 // Rules that connect partnerships with their members, families and visits.
+import type { Family } from '../models/family.js';
 import type { Partnership } from '../models/partnership.js';
 import type { VisitRecord } from '../models/visitRecord.js';
 import { ApiError } from '../utils/api.js';
@@ -29,10 +30,24 @@ export async function releaseFromOthers({ _id, active, families }: Partnership):
   );
 }
 
-/** Removes a family from every partnership and erases its visit reports. */
-export async function forgetFamily(familyId: string): Promise<void> {
-  await (await getCollection('partnerships')).updateMany({ families: familyId }, { $pull: { families: familyId } });
-  await (await getCollection('visits')).deleteMany({ familyId });
+/** Removes a family from every partnership. Its visit reports stay, and keep its name. */
+export async function releaseFamily({ _id, familyName }: Family): Promise<void> {
+  const familyId = _id.toHexString();
+  await (await getCollection('partnerships')).updateMany(
+    { families: familyId },
+    { $pull: { families: familyId }, $set: { updatedAt: new Date() } },
+  );
+  await (await getCollection('visits')).updateMany({ familyId }, { $set: { familyName } });
+}
+
+/** Removes a member from every partnership. One left without companions becomes inactive. */
+export async function releaseMember(memberId: string): Promise<void> {
+  const partnerships = await getCollection('partnerships');
+  await partnerships.updateMany(
+    { companions: memberId },
+    { $pull: { companions: memberId }, $set: { updatedAt: new Date() } },
+  );
+  await partnerships.updateMany({ companions: { $size: 0 }, active: true }, { $set: { active: false } });
 }
 
 /** Adds names, photos and the visits of one month, which is what the screens show. */
@@ -48,7 +63,6 @@ export async function presentPartnerships(partnerships: Partnership[], period: {
 
   const presented = partnerships.map(async (partnership) => {
     const { id, ...fields } = await presentRecord(partnership);
-    // Members can be deleted once their partnership is inactive, so skip the missing ones.
     const companions = await Promise.all(
       fields.companions.flatMap((memberId) => memberById.get(memberId) ?? []).map(async (member) => {
         const { id, name, photoUrl } = { photoUrl: undefined, ...(await presentRecord(member)) };

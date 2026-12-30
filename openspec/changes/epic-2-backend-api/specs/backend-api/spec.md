@@ -15,6 +15,14 @@ The backend API SHALL expose RESTful HTTP endpoints for managing Users, Members 
 - **WHEN** a request to create or update a user includes `role`
 - **THEN** the API returns HTTP 400 and changes nothing.
 
+#### Scenario: Deleting a family with visit reports
+- **WHEN** a family that has visit reports is deleted
+- **THEN** the API deletes its record and photo, removes it from its partnership, and keeps the reports with the family's name.
+
+#### Scenario: Deleting a member of an active partnership
+- **WHEN** a member of an active partnership is deleted
+- **THEN** the partnership stays active with the remaining companions, or becomes inactive if none remain.
+
 ### Requirement: Restricted API Access
 The deployed backend API SHALL reject requests without valid credentials on every endpoint except the health check.
 

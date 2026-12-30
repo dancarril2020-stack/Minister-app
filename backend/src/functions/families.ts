@@ -1,6 +1,6 @@
 // /api/families: the households that receive visits.
 import { familySchema, type Family } from '../models/family.js';
-import { findAssignments, forgetFamily } from '../services/partnerships.js';
+import { findAssignments, releaseFamily } from '../services/partnerships.js';
 import { deletePhoto } from '../services/photoStorage.js';
 import {
   createRecord,
@@ -42,9 +42,10 @@ route('PUT', 'families/{id}', async (request) => {
 
 route('DELETE', 'families/{id}', async (request, context) => {
   const id = readId(request);
-  const { photoName } = await getRecord('families', id);
+  const family = await getRecord('families', id);
+  const { photoName } = family;
   // The record goes last, so a request that fails halfway can simply be repeated.
-  await forgetFamily(id);
+  await releaseFamily(family);
   await deleteRecord('families', id);
   // The record is already gone, so a storage failure should not make the request look failed.
   if (photoName) await deletePhoto(photoName).catch((error) => context.warn('Photo was not deleted', photoName, error));

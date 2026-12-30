@@ -6,6 +6,7 @@ import { fakeApi, family, partnership } from '../test/fakeApi';
 import { DashboardView } from './DashboardView';
 import { DirectoryView } from './DirectoryView';
 import { FamilyFormView } from './FamilyFormView';
+import { MemberFormView } from './MemberFormView';
 import { PartnershipDetail } from './PartnershipDetail';
 
 const open = (path: string) =>
@@ -16,6 +17,7 @@ const open = (path: string) =>
         <Route path="/directory" element={<DirectoryView />} />
         <Route path="/directory/new" element={<FamilyFormView />} />
         <Route path="/directory/edit/:id" element={<FamilyFormView />} />
+        <Route path="/directory/members/edit/:id" element={<MemberFormView />} />
         <Route path="/partnership/:id" element={<PartnershipDetail />} />
       </Routes>
     </MemoryRouter>,
@@ -204,6 +206,29 @@ describe('family form', () => {
     await screen.findByText('Directorio');
     expect(changes().map(({ route }) => route)).toEqual(['POST upload', 'POST families', 'POST families']);
     expect(changes()[2].data).toMatchObject({ photoName: 'new.jpg' });
+  });
+});
+
+describe('member form', () => {
+  it.each([
+    ['a pair', ['Lucía', 'Andrea'], 'quedará solo Andrea.'],
+    ['the last companion', ['Lucía'], 'quedará inactivo'],
+  ])('warns what deleting does to %s', async (_case, names, warning) => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const lucia = { id: 'p1-Lucía', name: 'Lucía', partnershipId: 'p1', createdAt: '', updatedAt: '' };
+    const { changes } = fakeApi({
+      'GET members': [lucia],
+      'GET partnerships': [otherPair, partnership('p1', names)],
+      'GET families': [],
+      [`DELETE members/${lucia.id}`]: () => ({ status: 204 }),
+    });
+    open(`/directory/members/edit/${lucia.id}`);
+    await screen.findByLabelText('Nombre');
+    click('Eliminar');
+    await screen.findByText('Directorio');
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining(warning));
+    expect(changes()).toHaveLength(1);
+    confirm.mockRestore();
   });
 });
 

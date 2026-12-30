@@ -28,7 +28,7 @@ The backend will reside in a top-level directory `/backend` using Azure Function
 - **Member**: `_id`, `name`, `phone`, `zoneId`, `photoName`
 - **Family**: `_id`, `familyName`, `headOfHousehold`, `membersCount`, `phone`, `address`, `zoneId`, `latitude`, `longitude`, `photoName`, `notes`, `urgentReason`
 - **Partnership**: `_id`, `companions`: `[memberId]`, `families`: `[familyId]`, `zoneId`, `active`: `boolean`
-- **VisitRecord**: `_id`, `partnershipId`, `familyId`, `month` (1-12), `year`, `checklist`: `{ scriptureReading: boolean, prayer: boolean, homeEvening: boolean, templeAttendance: boolean }`, `notes`: `string`, `visitedAt`: `Date` or `null` when not visited yet
+- **VisitRecord**: `_id`, `partnershipId`, `familyId`, `month` (1-12), `year`, `checklist`: `{ scriptureReading: boolean, prayer: boolean, homeEvening: boolean, templeAttendance: boolean }`, `notes`: `string`, `visitedAt`: `Date` or `null` when not visited yet, `familyName` (only once the family is deleted)
 
 All records also have `createdAt` and `updatedAt`.
 
@@ -36,8 +36,8 @@ All records also have `createdAt` and `updatedAt`.
 - **Members are not users.** Users are the 3 managers who log in. Members are the ministrants paired into partnerships, and have no account, so Epic 3 cannot give them access by mistake. A manager who also ministers has two records.
 - **Family assignment status is not stored.** The API derives `assigned` / `unassigned` from active partnerships, so the two can never disagree.
 - **A family has one partnership.** Assigning it to another one moves it, as the single selector in Screen 07 suggests.
-- **Deleting a family erases its visit reports and photo.** Private notes should not outlive the record they describe. The cost is that past months lose those visits.
-- **A member in an active partnership cannot be deleted,** because the companion would be left alone.
+- **Deleting a family keeps its visit reports,** so past months do not lose visits. The API copies the family's name onto them, because the record that held it is gone. Its photo is erased. The cost is that private notes outlive the family's record.
+- **Deleting a member can leave the companion alone.** The partnership stays active with its families. When the last companion is deleted it becomes inactive, so its families show as unassigned. New partnerships still need two members.
 - **The caller states the month** when reading partnerships, because the server's clock (UTC) can already be in another month.
 - **The API sorts records itself.** Cosmos DB refuses to sort by fields without an index, and its order ignores Spanish accents. Fine for hundreds of records.
 - **Endpoint tests use a real MongoDB,** because mocks hide query mistakes. The cost is that `npm test` needs Docker running.
