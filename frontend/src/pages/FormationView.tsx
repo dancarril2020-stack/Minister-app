@@ -2,16 +2,25 @@
 // This view visually maps companions to families using a tree diagram layout.
 
 import { useState } from 'react';
-import { mockPartnerships, type Partnership } from '../data/mockPartnerships';
+import { Avatar } from '../components/Avatar';
+import { LoadStatus } from '../components/LoadStatus';
+import { getZone } from '../data/zones';
+import { useApi } from '../hooks/useApi';
+import { api, type Partnership } from '../services/apiClient';
+import { getCurrentPeriod, getInitials } from '../utils/people';
+
+const loadPartnerships = () => api.listPartnerships(getCurrentPeriod());
 
 export function FormationView() {
-  const [activeZone, setActiveZone] = useState<string>('Zona Norte');
-  
-  // Get all unique zones
-  const zones = Array.from(new Set(mockPartnerships.map(p => p.zone)));
+  const { data, failed, retry } = useApi(loadPartnerships);
+  const [selectedZone, setSelectedZone] = useState<string>();
+  if (!data) return <LoadStatus failed={failed} onRetry={retry} />;
 
-  // Filter partnerships by active zone
-  const zonePartnerships = mockPartnerships.filter(p => p.zone === activeZone);
+  const active = data.filter((partnership) => partnership.active);
+  const zones = [...new Set(active.map(({ zoneId }) => zoneId))];
+  // Starts on the first zone that has partnerships.
+  const activeZone = selectedZone ?? zones[0];
+  const zonePartnerships = active.filter(({ zoneId }) => zoneId === activeZone);
 
   return (
     <div className="animate-in fade-in duration-500 flex flex-col h-full bg-[#F3F2EB] w-full max-w-md mx-auto pt-2 pb-24">
@@ -19,7 +28,7 @@ export function FormationView() {
       {/* Custom Header Area resembling the mockup */}
       <div className="px-6 mb-8 mt-2">
         <p className="text-[10px] font-bold text-[#8B1C4B] uppercase tracking-widest mb-1">
-          FORMACIÓN • {activeZone}
+          FORMACIÓN{activeZone && ` • Zona ${getZone(activeZone).name}`}
         </p>
         <h2 className="text-[28px] leading-tight font-serif font-bold text-[#002B49]">
           Alineación de cuidado
@@ -31,14 +40,14 @@ export function FormationView() {
         {zones.map(z => (
           <button
             key={z}
-            onClick={() => setActiveZone(z)}
+            onClick={() => setSelectedZone(z)}
             className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
               activeZone === z 
                 ? 'bg-[#8B1C4B] text-white shadow-md' 
                 : 'bg-white border border-[#E5E5E0] text-[#595959] hover:bg-[#EAE9E0]'
             }`}
           >
-            {z.replace('Zona ', '')}
+            {getZone(z).name}
           </button>
         ))}
       </div>
@@ -70,25 +79,21 @@ export function FormationView() {
 
 // Component to render a single partnership tree
 function PartnershipNode({ partnership }: { partnership: Partnership }) {
-  
-  // Helper to get initials
-  const getInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
-  };
-
   return (
     <div className="flex flex-col items-center relative">
       {/* Companions Row */}
       <div className="flex items-center justify-center gap-8 relative z-10 bg-[#F3F2EB]">
         {partnership.companions.map((c, i) => (
-          <div key={i} className="flex flex-col items-center">
-            <div className={`w-[72px] h-[72px] rounded-full border-2 flex items-center justify-center text-xl font-bold mb-1 shadow-sm ${
-              i % 2 === 0 
-                ? 'bg-[#E6EDF5] text-[#002B49] border-[#002B49]/20' 
-                : 'bg-[#F8E9F0] text-[#8B1C4B] border-[#8B1C4B]/20'
-            }`}>
-              {getInitials(c.name)}
-            </div>
+          <div key={c.id} className="flex flex-col items-center">
+            <Avatar
+              name={c.name}
+              photoUrl={c.photoUrl}
+              className={`w-[72px] h-[72px] border-2 text-xl mb-1 shadow-sm ${
+                i % 2 === 0
+                  ? 'bg-[#E6EDF5] text-[#002B49] border-[#002B49]/20'
+                  : 'bg-[#F8E9F0] text-[#8B1C4B] border-[#8B1C4B]/20'
+              }`}
+            />
             <span className="text-sm font-bold text-[#002B49]">{c.name.split(' ')[0]}</span>
           </div>
         ))}
@@ -100,17 +105,17 @@ function PartnershipNode({ partnership }: { partnership: Partnership }) {
       {/* Families Row */}
       <div className="relative flex justify-center w-full px-2">
         {/* Horizontal Line spanning the families */}
-        {partnership.assignedFamilies.length > 1 && (
+        {partnership.families.length > 1 && (
           <div className="absolute top-0 h-[1px] bg-[#DCDCD0]" 
                style={{ 
-                 left: `calc(10px + ${50 / partnership.assignedFamilies.length}%)`, 
-                 right: `calc(10px + ${50 / partnership.assignedFamilies.length}%)` 
+                 left: `calc(10px + ${50 / partnership.families.length}%)`, 
+                 right: `calc(10px + ${50 / partnership.families.length}%)` 
                }}>
           </div>
         )}
         
         <div className="flex justify-between w-full max-w-[340px] pt-6 gap-2">
-           {partnership.assignedFamilies.map((f, i) => {
+           {partnership.families.map((f, i) => {
              // Cycle through colors for families
              const colors = [
                'bg-[#EAE9E0] text-[#002B49]', // Beige/Gray
@@ -125,11 +130,11 @@ function PartnershipNode({ partnership }: { partnership: Partnership }) {
                  <div className="absolute top-[-24px] left-1/2 -translate-x-1/2 w-[1px] h-6 bg-[#DCDCD0]"></div>
                  
                  <div className={`w-[52px] h-[52px] rounded-2xl flex items-center justify-center text-base font-bold mb-1.5 shadow-sm ${colorClass}`}>
-                    {getInitials(f.name)}
+                    {getInitials(f.familyName)}
                  </div>
                  
                  <span className="text-[10px] text-[#002B49] text-center leading-tight px-1 max-w-[70px] truncate">
-                   {f.name}
+                   {f.familyName}
                  </span>
                </div>
              );

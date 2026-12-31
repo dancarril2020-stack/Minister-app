@@ -1,7 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutGrid, Users, Map as MapIcon, PieChart, Sparkles } from 'lucide-react';
 
 export function BottomNavigationBar() {
+  const { pathname } = useLocation();
   const navItems = [
     { name: 'Dashboard', path: '/', icon: LayoutGrid },
     { name: 'Compañerismos', path: '/menu', icon: Users },
@@ -21,7 +22,8 @@ export function BottomNavigationBar() {
               to={item.path}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center py-1 px-2 gap-1 transition-all duration-200 ${
-                  isActive 
+                  // The directory has no tab of its own: it opens from Compañerismos.
+                  isActive || (item.path === '/menu' && pathname.startsWith('/directory'))
                     ? 'text-[#8B1C4B] font-semibold' 
                     : 'text-[#595959] hover:text-[#002B49]'
                 }`

@@ -1,13 +1,13 @@
 // Tests for connection reuse and recovery, with the MongoDB driver mocked.
 import { beforeEach, expect, it, vi } from 'vitest';
 
-const { connect, close } = vi.hoisted(() => ({ connect: vi.fn(), close: vi.fn() }));
+const { connect, close, createIndex } = vi.hoisted(() => ({ connect: vi.fn(), close: vi.fn(), createIndex: vi.fn() }));
 
 vi.mock('mongodb', () => ({
   MongoClient: class {
     connect = () => connect(this);
     close = close;
-    db = (name: string) => ({ name });
+    db = (name: string) => ({ name, collection: () => ({ createIndex }) });
   },
 }));
 
@@ -26,7 +26,7 @@ beforeEach(async () => {
 it('shares one connection between concurrent requests', async () => {
   const [first] = await Promise.all([getDatabase(), getDatabase()]);
   await getDatabase();
-  expect(first).toEqual({ name: 'test' });
+  expect(first).toMatchObject({ name: 'test' });
   expect(connect).toHaveBeenCalledTimes(1);
 });
 
@@ -34,5 +34,5 @@ it('closes a failed client and retries on the next request', async () => {
   connect.mockRejectedValueOnce(new Error('unreachable'));
   await expect(getDatabase()).rejects.toThrow('unreachable');
   expect(close).toHaveBeenCalledTimes(1);
-  await expect(getDatabase()).resolves.toEqual({ name: 'test' });
+  await expect(getDatabase()).resolves.toMatchObject({ name: 'test' });
 });

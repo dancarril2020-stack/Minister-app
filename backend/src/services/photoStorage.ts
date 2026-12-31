@@ -52,6 +52,11 @@ export async function savePhoto(bytes: Buffer, extension: PhotoExtension): Promi
   return photoName;
 }
 
+/** Deletes a photo. Does nothing if it is already gone. */
+export async function deletePhoto(photoName: string): Promise<void> {
+  await getContainer().getBlobClient(photoName).deleteIfExists();
+}
+
 /** Returns a read-only, HTTPS-only link to one photo that stops working after an hour. */
 export function createPhotoUrl(photoName: string): Promise<string> {
   const blob = getContainer().getBlobClient(photoName);

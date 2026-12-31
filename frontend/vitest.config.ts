@@ -9,5 +9,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: true,
+    // Longer than asyncUtilTimeout in setup.ts, so a failure shows what was missing on screen.
+    testTimeout: 20_000,
   },
 });
