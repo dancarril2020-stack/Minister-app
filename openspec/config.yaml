@@ -4,7 +4,7 @@ schema: spec-driven
 context: |
   Project: Ministracion Web App (mobile-first PWA restricted to 3 administrator managers).
   Frontend: React 19, Vite 8, TypeScript 6, Tailwind CSS 3, React Router 7 under `frontend/`.
-  Backend (planned in Epic 2): Azure Functions v4 (Node.js + TypeScript) under `backend/`.
+  Backend: Azure Functions v4 (Node.js + TypeScript) under `backend/`.
   Data & Storage: Azure Cosmos DB (MongoDB API) and Azure Blob Storage (`family-photos`).
   Testing: Vitest, jsdom, React Testing Library, `@testing-library/jest-dom`.
   CI/CD: GitHub Actions (`oxlint`, blocking `vitest run` without `--passWithNoTests`, `tsc -b && vite build`), Node.js `22.x`, phased Azure Static Web Apps + Azure Functions CD.
