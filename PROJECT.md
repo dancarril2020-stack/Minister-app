@@ -52,12 +52,12 @@ El sistema se divide en cuatro capas principales: una capa de Frontend alojada e
 - **[Epic 1]** Vista de Detalle del Compañerismo
 - **[Epic 1]** Vista de Formación
 - **[Epic 1]** UI fixes archived (`openspec/changes/archive/2026-10-25-epic-1-ui-fixes/`)
+- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec archived: `openspec/changes/archive/2027-01-02-epic-2-backend-api/`
+- **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
 
 ### En proceso (In Progress)
 - Configurar cuentas y stack
 - **[Infra]** CI/CD pipeline (GitHub Actions + Azure) — OpenSpec: `openspec/changes/ci-cd-pipeline/`
-- **[Epic 2]** Desarrollo API (Azure Functions + Cosmos DB + Blob Storage) — OpenSpec: `openspec/changes/epic-2-backend-api/`
-- **[Epic 2]** Panel y Formulario de Creación de Usuarios/Familias
 
 ### Backlog
 - **[Epic 3]** Sistema Login (JWT y Bcrypt) — OpenSpec: `openspec/changes/epic-3-auth-system/`
